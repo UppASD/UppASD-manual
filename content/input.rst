@@ -323,9 +323,9 @@ The first two entries specify site numbers in the chemical unit cell. The third 
 
 where :math:`\mathbf{J}_{ij}^{\alpha \beta}` are the pd couplings and indices :math:`\alpha` and :math:`\beta` refer to the :math:`x`, :math:`y`, and :math:`z`-components of the spins. The format is similar to that of the exchange file. An example file for anisotropic symmetric exchange (here for ``maptype=1`` and ``posfiletype=D``) is::
 
-  1  1   0.25  0.00 -0.25  0.00 -0.01  0.00  0.00  0.00  0.00  
+  1  1   0.25  0.00 -0.25   0.00  0.00  0.00   0.00 -0.01  0.00   0.00  0.00  0.00
 
-The first two entries indicate the site number and the type of atom, respectively. The third, fourth and fifth entries specify the coordination shell in direct coordinates. The sixth to eleventh entry specify the coupling strength in order :math:`J^{xx}`, :math:`J^{yy}`, :math:`J^{zz}`, :math:`J^{xy}` :math:`(=J^{yx})`, :math:`J^{xz}` :math:`(=J^{zx})`, :math:`J^{yz}` :math:`(=J^{zy})`.
+The first two entries indicate the site numbers :math:`i` and :math:`j`. The third, fourth and fifth entries specify the coupling vector, interpreted according to ``maptype`` as for the exchange file (here in direct coordinates). The sixth to fourteenth entries specify the full :math:`3\times 3` coupling tensor (in mRy) row by row, in the order :math:`J^{xx}`, :math:`J^{xy}`, :math:`J^{xz}`, :math:`J^{yx}`, :math:`J^{yy}`, :math:`J^{yz}`, :math:`J^{zx}`, :math:`J^{zy}`, :math:`J^{zz}`. For a symmetric coupling, :math:`J^{\alpha\beta}=J^{\beta\alpha}` must be given explicitly. For random alloys, the chemical types of :math:`i` and :math:`j` are given as two extra columns after the site numbers. The ``pd`` couplings are not symmetrized, so every coupling must be listed.
 
 +---------------+--------------------------------------------------------------------------------------------------------+
 |  bq           |    External file for biquadratic exchange coupling on the form                                         |
@@ -371,12 +371,12 @@ Here, :math:`\mathcal{J}_{ij}=-J_{ij}\mathcal{I} + \mathcal{J}^S_{ij} +  \mathca
 .. %\end{equation}
 .. %
 
-In this formalism, the anti-symmetric part of the tensor are proportional to the components of the DM vector :math:`\mathbf{D}_{ij}` in Eq.~(\ref{DM_ham}), as :math:`D_{ij}^x=\frac{1}{2}(J_{ij}^{yz}-J_{ij}^{zy})`, :math:`D_{ij}^y=\frac{1}{2}(J_{ij}^{xz}-J_{ij}^{zx})` and :math:`D_{ij}^z=\frac{1}{2}(J_{ij}^{xy}-J_{ij}^{yx})`. In order to define the first shell of exchange parameters in bcc Fe using this formalism, the exchange file would be changed to look as follows::
+In this formalism, the anti-symmetric part of the tensor are proportional to the components of the DM vector :math:`\mathbf{D}_{ij}` in Eq.~(\ref{DM_ham}), as :math:`D_{ij}^x=\frac{1}{2}(J_{ij}^{yz}-J_{ij}^{zy})`, :math:`D_{ij}^y=\frac{1}{2}(J_{ij}^{xz}-J_{ij}^{zx})` and :math:`D_{ij}^z=\frac{1}{2}(J_{ij}^{xy}-J_{ij}^{yx})`. To read full tensors from the exchange file, set both ``do_jtensor 1`` and ``calc_jtensor F``. Each line of the exchange file then contains the two site numbers :math:`i` and :math:`j`, the coupling vector (interpreted according to ``maptype``, exactly as for the ordinary exchange file), and the nine tensor elements given row by row, :math:`J^{xx}_{ij}, J^{xy}_{ij}, J^{xz}_{ij}, J^{yx}_{ij}, \ldots, J^{zz}_{ij}`. The first two shells of exchange parameters in bcc Fe, described in a simple cubic cell with two atoms (``maptype 1``, ``sym 1``, as in ``examples/Mappings/bccFe-tensor``), then read::
 
-  0 0 1 2 0.00134 0.0 0.0 0.0 0.00134 0.0 0.0 0.0 0.00134
-  0 0 2 1 0.00134 0.0 0.0 0.0 0.00134 0.0 0.0 0.0 0.00134
+  1 1  0.5 0.5 0.5   1.33767484769984 0.0 0.0   0.0 1.33767484769984 0.0   0.0 0.0 1.33767484769984
+  1 1  1.0 0.0 0.0   0.75703576545650 0.0 0.0   0.0 0.75703576545650 0.0   0.0 0.0 0.75703576545650
 
-*NB*: ``maptype`` must be set to 2 in order to use the tensorial format, and ``calc_jtensor F`` must be set for the full tensors to be read from the exchange file. The tensor elements are read in mRy, as for the scalar exchange. 
+*NB*: The tensor elements are read in mRy, as for the scalar exchange. With ``do_jtensor 1`` and the default ``calc_jtensor T``, an ordinary (scalar) exchange file is read instead, and each coupling is converted to a diagonal tensor. Random alloys are not supported in the tensorial format.
 
 +---------------+--------------------------------------------------------------------------------------------------------+
 |  anisotropy   |    External file for anisotropy strengths and directions.                                              |
